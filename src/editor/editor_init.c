@@ -24,8 +24,9 @@ void init_editor(RopeNode *root, const char *filename) {
         halt("get_window_size");
     E.screenrows -= 2;  // leave space at the bottom for status/message bar
 
-    E.statusmsg[0] = '\0';
-    E.statusmsg_time = 0;
+    E.status_msg[0] = '\0';
+    E.cmd_msg[0] = '\0';
+    E.cmd_len = 0;
     E.is_dirty = false;
     E.is_insert_mode_dirty = false;
 

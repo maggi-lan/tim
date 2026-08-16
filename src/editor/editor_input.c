@@ -160,6 +160,7 @@ int handle_normal_keypress(int ch) {
             break;
         case ':':
             E.mode = MODE_COMMAND;
+            set_status_msg("");
             break;
     }
 
@@ -216,6 +217,7 @@ int handle_command_keypress(int ch) {
     switch (ch) {
         case '\x1b':  // Escape key
             E.mode = MODE_NORMAL;
+            reset_cmd_msg();
             break;
     }
 

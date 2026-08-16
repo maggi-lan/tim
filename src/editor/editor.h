@@ -4,7 +4,6 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <termios.h>
-#include <time.h>
 
 #include "rope.h"
 
@@ -31,8 +30,9 @@ typedef struct EditorState {
     int coloff;                 // column offset (0-indexed)
     char *filename;             // name of the open file
 
-    char statusmsg[80];         // status message to be displayed at the bottom of the screen
-    time_t statusmsg_time;      // timestamp of status message
+    char status_msg[64];         // status message to be displayed at the bottom of the screen
+    char cmd_msg[16];           // command message to be displayed at the bottom of the screen
+    int cmd_len;                // length of the command message
     bool is_dirty;              // 'true' if the file has unsaved changes
     bool is_insert_mode_dirty;  // 'true' if insert mode made changes
 
@@ -67,7 +67,7 @@ void draw_rows(AppendBuffer *ab);
 void draw_line(AppendBuffer *ab, int filerow);
 void scroll(void);
 void draw_status_bar(AppendBuffer *ab);
-void set_status_message(const char *fmt, ...);
+void set_status_msg(const char *fmt, ...);
 void draw_message_bar(AppendBuffer *ab);
 
 // Insert mode operations
@@ -76,6 +76,9 @@ void insert_char_at_cursor(char ch);
 void insert_newline_at_cursor(void);
 void delete_char_before_cursor(void);
 bool delete_char_at_cursor(void);
+
+// Command mode operations
+void reset_cmd_msg(void);
 
 // Append buffer operations
 void ab_append(AppendBuffer *ab, const char *str, int len);

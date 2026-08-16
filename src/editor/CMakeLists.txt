@@ -5,6 +5,7 @@ target_sources(editor
         editor_input.c
         editor_output.c
         editor_insert.c
+        editor_command.c
         editor_buffer.c
         editor_init.c
         editor_helper.c

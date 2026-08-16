@@ -29,9 +29,21 @@ void refresh_screen(void) {
     // NOTE: cursor positions (used in escape sequences) are 1-indexed
     // NOTE: "\x1b[X;YH" moves cursor to position (X, Y)
 
-    // Restore cursor to the editor's logical position
     char buffer[32];
-    snprintf(buffer, sizeof(buffer), "\x1b[%d;%dH", (E.cy - E.rowoff) + 1, (E.rx - E.coloff) + 1);
+    switch (E.mode) {
+        // Restore cursor to the editor's logical position
+        case MODE_NORMAL:
+        case MODE_INSERT:
+            snprintf(buffer, sizeof(buffer), "\x1b[%d;%dH", (E.cy - E.rowoff) + 1, (E.rx - E.coloff) + 1);
+            break;
+
+        // Move cursor to the end of the command message
+        case MODE_COMMAND:
+            // NOTE: row = E.screenrows + 2 because E.screenrows doesn't include the status bar and message bar
+            // NOTE: column = E.cmd_len + 2 because E.cmd_len doesn't include the ':' character
+            snprintf(buffer, sizeof(buffer), "\x1b[%d;%dH", E.screenrows + 2, E.cmd_len + 2);
+            break;
+    }
     ab_append(&ab, buffer, strlen(buffer));
 
     ab_append(&ab, "\x1b[?25h", 6);  // displays the cursor after redrawing the screen
@@ -175,13 +187,12 @@ void draw_status_bar(AppendBuffer *ab) {
 -> Behaves like printf()
 -> Accepts variable number of arguements
 */
-void set_status_message(const char *fmt, ...) {
+void set_status_msg(const char *fmt, ...) {
     // Create custom printf() like facility
     va_list ap;
     va_start(ap, fmt);
-    vsnprintf(E.statusmsg, sizeof(E.statusmsg), fmt, ap);
+    vsnprintf(E.status_msg, sizeof(E.status_msg), fmt, ap);
     va_end(ap);
-    E.statusmsg_time = time(NULL);
 }
 
 
@@ -193,11 +204,19 @@ void set_status_message(const char *fmt, ...) {
 void draw_message_bar(AppendBuffer *ab) {
     ab_append(ab, "\x1b[K", 3);  // clears current line to prevent artifacts from previous content
 
-    int msglen = strlen(E.statusmsg);
-    if (msglen > E.screencols)
-        msglen = E.screencols;
+    int status_len = strlen(E.status_msg);
+    if (status_len > E.screencols)
+        status_len = E.screencols;
 
-    // Display message only if it's less than 5 seconds old
-    if (msglen && time(NULL) - E.statusmsg_time < 5)
-        ab_append(ab, E.statusmsg, msglen);
+    switch (E.mode) {
+        case MODE_NORMAL:
+        case MODE_INSERT:
+            ab_append(ab, E.status_msg, status_len);
+            break;
+
+        case MODE_COMMAND:
+            ab_append(ab, ":", 1);
+            ab_append(ab, E.cmd_msg, E.cmd_len);
+            break;
+    }
 }
