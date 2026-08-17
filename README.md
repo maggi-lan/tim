@@ -21,7 +21,6 @@ cmake --build build
 
 ### TODO
 
-- [ ] command mode (quit/save)
 - [ ] buffered inserts/deletes
 
 - May add these features in the future...
