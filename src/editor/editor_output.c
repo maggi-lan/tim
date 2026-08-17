@@ -215,8 +215,13 @@ void draw_message_bar(AppendBuffer *ab) {
             break;
 
         case MODE_COMMAND:
-            ab_append(ab, ":", 1);
-            ab_append(ab, E.cmd_msg, E.cmd_len);
+            // Slice command message if required
+            if (E.cmd_len > E.screencols - 2)                                                   // -2 because we need space for ':' and cursor position
+                ab_append(ab, E.cmd_msg + (E.cmd_len - (E.screencols - 1)), E.screencols - 1);  // -1 because we only need space for cursor position
+            else {
+                ab_append(ab, ":", 1);
+                ab_append(ab, E.cmd_msg, E.cmd_len);
+            }
             break;
     }
 }
