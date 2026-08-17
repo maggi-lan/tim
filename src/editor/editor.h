@@ -79,6 +79,7 @@ bool delete_char_at_cursor(void);
 
 // Command mode operations
 void reset_cmd_msg(void);
+int execute_command(const char *cmd);
 
 // Append buffer operations
 void ab_append(AppendBuffer *ab, const char *str, int len);

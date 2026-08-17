@@ -212,13 +212,41 @@ void handle_insert_keypress(int ch) {
 }
 
 
-// TODO
+// Handles keypresses in command mode
 int handle_command_keypress(int ch) {
     switch (ch) {
         case '\x1b':  // Escape key
             E.mode = MODE_NORMAL;
             reset_cmd_msg();
             break;
+
+        case BACKSPACE:
+        case CTRL_PLUS('h'):
+            if (E.cmd_len > 0) {
+                E.cmd_len--;
+                E.cmd_msg[E.cmd_len] = '\0';
+            }
+            else {
+                E.mode = MODE_NORMAL;
+                reset_cmd_msg();
+            }
+            break;
+
+        case '\r':  // Enter key
+            execute_command(E.cmd_msg);
+            E.mode = MODE_NORMAL;
+            reset_cmd_msg();
+            break;
+
+        default:
+            // Printable characters have ASCII range from 32 to 126
+            if (ch >= 32 && ch <= 126) {
+                if (E.cmd_len < sizeof(E.cmd_msg) - 1) {
+                    E.cmd_msg[E.cmd_len] = ch;
+                    E.cmd_len++;
+                    E.cmd_msg[E.cmd_len] = '\0';
+                }
+            }
     }
 
     return 0;
