@@ -1,7 +1,5 @@
 #include "editor.h"
 
-#include <unistd.h>
-
 #include "terminal.h"
 #include "rope.h"
 #include "file_io.h"
@@ -62,15 +60,13 @@ int process_keypress(void) {
 
     switch (E.mode) {
         case MODE_NORMAL:
-            // TODO: remove 'return' after moving exit command to command mode
-            return handle_normal_keypress(ch);
+            handle_normal_keypress(ch);
+            break;
         case MODE_INSERT:
             handle_insert_keypress(ch);
             break;
         case MODE_COMMAND:
-            // TODO: add 'return' after moving exit command to command mode
-            handle_command_keypress(ch);
-            break;
+            return handle_command_keypress(ch);
     }
 
     return 0;
@@ -81,25 +77,11 @@ int process_keypress(void) {
 -> Handles keypresses in normal mode
 -> Returns -1 when quit command is called
 -> Returns 0 if everything works properly
--> TODO: return 'void' after moving exit command to command mode
 */
-int handle_normal_keypress(int ch) {
+void handle_normal_keypress(int ch) {
     ch = map_vim_nav_key(ch);
 
     switch (ch) {
-        // TODO: remove this after moving exit command to command mode
-        // Save/Quit command
-        case CTRL_PLUS('s'):
-            if (save_file(E.rope, E.filename)) {
-                E.is_dirty = false;
-                E.is_insert_mode_dirty = false;
-            }
-            break;
-        case CTRL_PLUS('q'):
-            write(STDOUT_FILENO, "\x1b[2J", 4);  // clear terminal screen
-            write(STDOUT_FILENO, "\x1b[H", 3);   // move cursor to top left
-            return -1;
-
         // Cursor movement
         case ARROW_LEFT:
         case ARROW_DOWN:
@@ -163,8 +145,6 @@ int handle_normal_keypress(int ch) {
             set_status_msg("");
             break;
     }
-
-    return 0;
 }
 
 
@@ -233,10 +213,10 @@ int handle_command_keypress(int ch) {
             break;
 
         case '\r':  // Enter key
-            execute_command(E.cmd_msg);
             E.mode = MODE_NORMAL;
+            int res = execute_command(E.cmd_msg);
             reset_cmd_msg();
-            break;
+            return res;
 
         default:
             // Printable characters have ASCII range from 32 to 126

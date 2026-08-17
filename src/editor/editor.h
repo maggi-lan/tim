@@ -57,7 +57,7 @@ extern EditorState E;
 // Input operations
 void move_cursor(int key);
 int process_keypress(void);
-int handle_normal_keypress(int ch);  // TODO: return 'void' after moving exit command to command mode
+void handle_normal_keypress(int ch);
 void handle_insert_keypress(int ch);
 int handle_command_keypress(int ch);
 
