@@ -4,7 +4,7 @@
 
 - currently working on making it better
 
-- yes, this is one of those attempts to reinvent the wheel for no reason
+- yes, this is just one of those attempts to reinvent the wheel for no reason
 
 ## Requirements
 
@@ -70,12 +70,13 @@ cmake --build build
 
 ## TODO
 
-- [ ] few optimizations
+- [ ] few optimizations (pre-allocating nodes, buffered edits)
 
 - May add these features in the future...
   - line numbers
-  - search feature
   - syntax highlighting
   - auto indentation
+  - search feature
   - undo/redo
-  - more vim keybindings
+  - visual mode (yank/paste/delete)
+  - more vim motions
