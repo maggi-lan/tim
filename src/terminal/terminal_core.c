@@ -106,7 +106,6 @@ int get_cursor_pos(int *row, int *col) {
     if (buffer[0] != '\x1b' || buffer[1] != '[')
         return -1;
 
-    // Read the terminal's response into 'buffer'
     if (sscanf(&buffer[2], "%d;%d", row, col) != 2)
         return -1;
 

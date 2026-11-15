@@ -27,6 +27,8 @@ cmake --build build
 
 ## Keybindings
 
+Here is a list of basic vim keybinds that are available...
+
 ### Normal Mode
 
 | Keybinding             | Action                           |
@@ -52,21 +54,21 @@ cmake --build build
 | `Tab`                  | Insert tab space               |
 | `←`, `↓`, `↑`, `→`     | Move cursor                    |
 | `Backspace` / `Ctrl-h` | Delete character before cursor |
-| `Delete`               | Delete character under cursor  |
+| `Delete`               | Delete character at cursor     |
 | `Enter`                | Insert newline                 |
 | `Esc`                  | Return to Normal mode          |
 
 ### Command Mode
 
-| Command / Key          | Action                                                   |
-| ---------------------- | -------------------------------------------------------- |
-| `:w`                   | Save changes to file                                     |
-| `:q`                   | Quit (blocks exit if unsaved changes exist)              |
-| `:q!`                  | Force quit (discards unsaved changes)                    |
-| `:wq`                  | Save changes and quit                                    |
-| `Backspace` / `Ctrl-h` | Delete command character (exits to Normal mode if empty) |
-| `Enter`                | Execute command and return to Normal mode                |
-| `Esc`                  | Cancel command and return to Normal mode                 |
+Type the command and hit `Enter` to execute it
+
+| Command / Key | Action                                         |
+| ------------- | ---------------------------------------------- |
+| `:w`          | Save changes to file and return to Normal mode |
+| `:q`          | Quit (blocks exit if unsaved changes exist)    |
+| `:q!`         | Force quit (discards unsaved changes)          |
+| `:wq`         | Save changes and quit                          |
+| `Esc`         | Cancel command and return to Normal mode       |
 
 ## TODO
 

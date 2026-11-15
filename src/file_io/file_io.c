@@ -52,7 +52,7 @@ void write_rope_to_file(RopeNode *node, FILE *fp) {
 		return;
 	}
 
-    // Inorder traversal to preserve the original text order
+    // Inorder traversal
 	write_rope_to_file(node->left, fp);
 	write_rope_to_file(node->right, fp);
 }
