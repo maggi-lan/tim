@@ -72,13 +72,21 @@ Type the command and hit `Enter` to execute it
 
 ## TODO
 
-- [ ] few optimizations (pre-allocating nodes, buffered edits)
-
-- May add these features in the future...
-  - line numbers
-  - syntax highlighting
-  - auto indentation
-  - search feature
-  - undo/redo
-  - visual mode (yank/paste/delete)
-  - more vim motions
+- [x] core: text buffer (AVL-balanced rope)
+- [x] core: load/save file
+- [x] ui: render lines
+- [x] ui: cursor movement
+- [x] ui: horizontal/vertical scrolling and cursor snapping
+- [x] ui: status/message bar
+- [x] feature: normal mode (with few vim motions)
+- [x] feature: insert mode
+- [x] feature: command mode (save/quit)
+- [ ] ui: line numbers
+- [ ] feature: auto indentation
+- [ ] optimization: buffer edits
+- [ ] optimization: coalesce leaves
+- [ ] feature: undo/redo
+- [ ] feature: regex (or simple text) search
+- [ ] feature: visual mode (yank/paste/delete)
+- [ ] feature: syntax highlighting
+- [ ] MORE VIM MOTIONS
